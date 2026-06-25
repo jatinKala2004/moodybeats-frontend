@@ -13,6 +13,9 @@ import MobileHeader from './components/MobileHeader';
 import PlayerBar from './components/PlayerBar';
 import SplashScreen from './components/SplashScreen';
 import TiltCard from './components/TiltCard';
+import FAQPage from './components/views/FAQ/FAQ';
+import AboutPage from './components/views/About/About';
+import ContactPage from './components/views/Contact/Contact';
 
 // 1. Create a utility for portal root
 function getDropdownRoot() {
@@ -30,68 +33,6 @@ function getDropdownRoot() {
   root.style.zIndex = '2147483647'; // max z-index
   root.style.position = 'relative';
   return root;
-}
-
-// FAQ PAGE COMPONENT
-function FAQPage() {
-  const faqs = [
-    {
-      q: 'What is MoodyBeats?',
-      a: 'MoodyBeats is a mood-based music player that lets you browse and play music by selecting your current mood.'
-    },
-    {
-      q: 'How does mood selection work?',
-      a: 'You choose your mood manually, and the app shows you a curated playlist for that mood.'
-    },
-    {
-      q: 'Do I need an account?',
-      a: 'You can listen to some music without an account, but creating an account lets you save playlists, like songs, and use Smart Shuffle.'
-    },
-    {
-      q: 'What is Smart Shuffle?',
-      a: 'Smart Shuffle lets you build a custom queue of songs and shuffle them in a smart way, avoiding recently played tracks.'
-    },
-    {
-      q: 'What do I get with Premium?',
-      a: 'Premium users can add unlimited songs to playlists and Smart Shuffle. Free users are limited to 20 songs per playlist/queue. (No offline mode, ad-free, or high-quality audio features.)'
-    },
-    {
-      q: 'Is there offline listening?',
-      a: 'No, offline listening is not currently supported.'
-    },
-    {
-      q: 'Is my data safe?',
-      a: 'Passwords are securely hashed, and your data is not shared with third parties.'
-    },
-    {
-      q: 'How do I contact support?',
-      a: 'Use the Contact Us page to send us a message.'
-    },
-  ];
-  const [openIndex, setOpenIndex] = React.useState(null);
-  return (
-    <main className="min-h-screen flex flex-col items-center justify-start py-12 px-4" style={{ background: '#232323', opacity: 1, position: 'relative', zIndex: 1 }}>
-      <h1 className="text-4xl font-bold text-white mb-8">Frequently Asked Questions</h1>
-      <div className="w-full max-w-2xl mx-auto space-y-4">
-        {faqs.map((faq, idx) => (
-          <div key={idx} className="border border-[#404040] rounded-lg bg-[#232323]">
-            <button
-              className="w-full text-left px-6 py-4 text-lg font-semibold text-white focus:outline-none flex justify-between items-center"
-              onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
-            >
-              {faq.q}
-              <span className="ml-4 text-2xl">{openIndex === idx ? '−' : '+'}</span>
-            </button>
-            {openIndex === idx && (
-              <div className="px-6 pb-4 text-gray-300 animate-fadeIn">
-                {faq.a}
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-    </main>
-  );
 }
 
 // Helper for scroll position
@@ -3398,224 +3339,17 @@ export default function Home() {
               </div>
             </main>
           ) : currentPage === 'about' ? (
-            <main className="min-h-screen  relative overflow-hidden mb-[100px] md:mb-0">
-              {/* Animated Background Elements */}
-              <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute top-20 left-10 w-32 h-32 bg-gradient-to-r from-[#4176D6] to-[#7B9685] rounded-full opacity-20 blur-3xl animate-pulse"></div>
-                <div className="absolute top-40 right-20 w-40 h-40 bg-gradient-to-r from-[#C3D34B] to-[#E0B15B] rounded-full opacity-15 blur-3xl animate-pulse" style={{animationDelay: '1s'}}></div>
-                <div className="absolute bottom-40 left-1/4 w-36 h-36 bg-gradient-to-r from-[#D86C97] to-[#B23AC7] rounded-full opacity-20 blur-3xl animate-pulse" style={{animationDelay: '2s'}}></div>
-                <div className="absolute bottom-20 right-1/3 w-28 h-28 bg-gradient-to-r from-[#A05ACF] to-[#E25B3C] rounded-full opacity-15 blur-3xl animate-pulse" style={{animationDelay: '0.5s'}}></div>
-              </div>
-
-              <div className="relative z-10 max-w-6xl mx-auto px-4 py-8 md:py-12">
-                {/* Hero Section with MoodyBeats Colors */}
-                <div className="text-center mb-16">
-                  {/* Desktop: Side by side */}
-                  <div className="hidden md:flex items-center justify-center mb-6">
-                    <h1
-                      className="text-3xl md:text-6xl font-bold text-white tracking-tight mr-6" // changed font-black to font-bold
-                      style={{
-                        fontFamily: '"Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-                        lineHeight: 1.1, // tighter line height for better vertical alignment
-                        display: 'flex',
-                        alignItems: 'center', // ensure vertical centering
-                        marginBottom: 0 // remove extra margin
-                      }}
-                    >
-                      About
-                    </h1>
-                    
-                    {/* MoodyBeats Logo beside "About" */}
-                    <div className="flex-shrink-0 flex items-center" style={{marginTop: '4px'}}> {/* add flex and small top margin for alignment */}
-                      <svg width="300" height="40" viewBox="0 0 900 120" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginLeft: '-10px', position: 'relative', zIndex: 1 }}>
-                        <text x="0" y="90" fontFamily="Montserrat, Arial, sans-serif" fontSize={moodyBeatsFontSize} fontWeight="500" letterSpacing="8">
-                          <tspan fill="#4176D6">M</tspan>
-                          <tspan fill="#7B9685">o</tspan>
-                          <tspan fill="#C3D34B">o</tspan>
-                          <tspan fill="#E0B15B">d</tspan>
-                          <tspan fill="#D86C97">y</tspan>
-                          <tspan fill="#B23AC7">B</tspan>
-                          <tspan fill="#B23AC7">e</tspan>
-                          <tspan fill="#A05ACF">a</tspan>
-                          <tspan fill="#A05ACF">t</tspan>
-                          <tspan fill="#E25B3C">s</tspan>
-                        </text>
-                      </svg>
-                    </div>
-                  </div>
-                  
-                  {/* Mobile: Stacked */}
-                  <div className="md:hidden mb-6">
-                    <h1 className="text-4xl font-black text-white mb-2 text-center" style={{
-                      fontFamily: '"Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
-                    }}>
-                      About
-                    </h1>
-                    <div className="flex justify-center mb-4">
-                      <span className="text-3xl font-extrabold text-center" style={{
-                        fontFamily: '"Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-                        background: 'linear-gradient(90deg, #4176D6, #7B9685, #C3D34B, #E0B15B, #D86C97, #B23AC7, #A05ACF, #E25B3C)',
-                        WebkitBackgroundClip: 'text',
-                        WebkitTextFillColor: 'transparent',
-                        display: 'inline-block'
-                      }}>
-                        MoodyBeats
-                      </span>
-                    </div>
-                  </div>
-                  
-                  <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-                    Where your emotions meet the perfect melody. Discover music that resonates with your mood.
-                  </p>
-                </div>
-
-                {/* Floating Cards Layout */}
-                <div className="grid lg:grid-cols-2 gap-8 mb-16">
-                  {/* Mission Card */}
-                  <div className="group relative">
-                    <div className="absolute inset-0 bg-gradient-to-r from-[#4176D6] to-[#7B9685] rounded-2xl blur-xl opacity-20 group-hover:opacity-30 transition-opacity"></div>
-                    <div className="relative bg-gradient-to-br from-[#2a2a2a] to-[#1f1f1f] rounded-2xl p-8 border border-gray-800 hover:border-[#4176D6]/50 transition-all duration-300 hover:scale-105">
-                      <div className="text-4xl mb-4">🎵</div>
-                      <h3 className="text-2xl font-bold text-white mb-4">Our Mission</h3>
-                      <p className="text-gray-300 leading-relaxed">
-                        To create a personalized music experience that adapts to your emotional state, 
-                        providing the perfect soundtrack for every moment of your life.
-                      </p>
-                    </div>
-                  </div>
-                  
-                  {/* Vision Card */}
-                  <div className="group relative">
-                    <div className="absolute inset-0 bg-gradient-to-r from-[#C3D34B] to-[#E0B15B] rounded-2xl blur-xl opacity-20 group-hover:opacity-30 transition-opacity"></div>
-                    <div className="relative bg-gradient-to-br from-[#2a2a2a] to-[#1f1f1f] rounded-2xl p-8 border border-gray-800 hover:border-[#C3D34B]/50 transition-all duration-300 hover:scale-105">
-                      <div className="text-4xl mb-4">💡</div>
-                      <h3 className="text-2xl font-bold text-white mb-4">The Vision</h3>
-                      <p className="text-gray-300 leading-relaxed">
-                        A world where music seamlessly integrates with your emotions, 
-                        enhancing your mood and creating meaningful connections through sound.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Features Grid with Hover Effects */}
-                <div className="mb-16">
-                  <h2 className="text-4xl font-bold text-white text-center mb-12">What Makes Us Special</h2>
-                  <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {[
-                      { icon: '😊', title: 'Mood-Based Curation', desc: 'Intelligent algorithms that understand your emotional state', color: '#4176D6' },
-                      { icon: '🎯', title: 'Personalized Experience', desc: 'Create custom playlists and build your perfect library', color: '#7B9685' },
-                      { icon: '⚡', title: 'Smart Features', desc: 'Advanced playback controls and seamless synchronization', color: '#C3D34B' },
-                      { icon: '💖', title: 'Like & Save', desc: 'Save your favorite tracks and discover new ones', color: '#D86C97' }
-                    ].map((feature, index) => (
-                      <div key={index} className="group relative">
-                        <div className="absolute inset-0 bg-gradient-to-r rounded-xl blur-lg opacity-0 group-hover:opacity-30 transition-opacity" style={{background: `linear-gradient(to right, ${feature.color}, ${feature.color}80)`}}></div>
-                        <div className="relative bg-gradient-to-br from-[#2a2a2a] to-[#1f1f1f] rounded-xl p-6 border border-gray-800 hover:border-current transition-all duration-300 hover:scale-105 text-center" style={{borderColor: feature.color + '40'}}>
-                          <div className="text-3xl mb-4">{feature.icon}</div>
-                          <h4 className="text-lg font-semibold text-white mb-3">{feature.title}</h4>
-                          <p className="text-gray-400 text-sm">{feature.desc}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Mesmerizing CTA Section */}
-                <div className="text-center">
-                  <div className="relative group">
-                    <div className="absolute inset-0 bg-gradient-to-r from-[#4176D6] via-[#C3D34B] to-[#D86C97] rounded-3xl blur-xl opacity-30 group-hover:opacity-50 transition-opacity"></div>
-                    <div className="relative bg-gradient-to-r from-[#4176D6] via-[#C3D34B] to-[#D86C97] rounded-3xl p-8 md:p-12 overflow-hidden">
-                      <div className="absolute inset-0 bg-black/20"></div>
-                      <div className="relative z-10">
-                        <h3 className="text-3xl md:text-4xl font-bold text-white mb-6">Ready to Experience MoodyBeats?</h3>
-                        <p className="text-gray-200 mb-8 text-lg max-w-2xl mx-auto">
-                          Join the musical journey where every emotion finds its perfect soundtrack.
-                        </p>
-                        <button 
-                          onClick={() => setCurrentPage('home')}
-                          className="bg-white text-[#4176D6] px-10 py-4 rounded-full font-bold text-lg hover:bg-gray-100 hover:scale-105 transition-all duration-300 shadow-2xl"
-                        >
-                          Start Listening
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </main>
-          ) : currentPage === 'contact' ? (//******************* contact us ***************************
-            <main>
-              <div className="flex flex-col items-center justify-center h-full rounded-lg p-8 text-white w-full max-w-xl mx-auto mb-[100px] md:mb-0" style={{background: '#232323', opacity: 1, position: 'relative', zIndex: 1}}>
-                <h2 className="text-4xl font-extrabold text-white mb-4">Contact Us</h2>
-                <p className="text-lg text-neutral-400 max-w-2xl text-center mb-2">We'd love to hear from you! Please fill out the form below and our team will get back to you as soon as possible.</p>
-                <p className="text-base text-neutral-400 max-w-2xl text-center mb-6">Whether you have feedback, questions, or partnership ideas, your message matters to us.</p>
-                {contactSubmitted ? (
-                  <div className="flex flex-col items-center justify-center py-12">
-                    <span className="text-3xl mb-4">🎉</span>
-                    <h3 className="text-2xl font-bold mb-2 text-green-400">Thank you for reaching out!</h3>
-                    <p className="text-neutral-300 text-center">We've received your message and will get back to you soon.</p>
-                  </div>
-                ) : (
-                  <form onSubmit={handleContactSubmit} className="w-full flex flex-col gap-4 mt-2 rounded-xl p-6 shadow-lg" style={{background: '#111', position: 'relative', zIndex: 2}}>
-                    <div>
-                      <label htmlFor="contact-name" className="block text-sm font-semibold mb-1">Name</label>
-                      <input
-                        id="contact-name"
-                        name="name"
-                        type="text"
-                        required
-                        value={contactForm.name}
-                        onChange={handleContactInputChange}
-                        className="w-full rounded-lg px-4 py-2 bg-[#181818] border border-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        placeholder="Your Name"
-                        disabled={contactSubmitting}
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="contact-email" className="block text-sm font-semibold mb-1">Email</label>
-                      <input
-                        id="contact-email"
-                        name="email"
-                        type="email"
-                        required
-                        value={contactForm.email}
-                        onChange={handleContactInputChange}
-                        className="w-full rounded-lg px-4 py-2 bg-[#181818] border border-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        placeholder="you@email.com"
-                        disabled={contactSubmitting}
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="contact-message" className="block text-sm font-semibold mb-1">Message</label>
-                      <textarea
-                        id="contact-message"
-                        name="message"
-                        required
-                        rows={4}
-                        value={contactForm.message}
-                        onChange={handleContactInputChange}
-                        className="w-full rounded-lg px-4 py-2 bg-[#181818] border border-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        placeholder="Type your message here..."
-                        disabled={contactSubmitting}
-                      />
-                    </div>
-                    <button
-                      type="submit"
-                      className={`mt-2 w-full py-3 rounded-lg font-bold text-lg transition-all duration-300 shadow-lg bg-gradient-to-r from-blue-500 to-blue-800 text-white hover:from-blue-600 hover:to-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-500 ${contactSubmitting ? 'opacity-60 cursor-not-allowed' : ''}`}
-                      disabled={contactSubmitting}
-                    >
-                      {contactSubmitting ? 'Submitting...' : 'Send Message'}
-                    </button>
-                  </form>
-                )}
-                {contactSuccess && (
-                  <div className="text-green-400 text-center mb-4">{contactSuccess}</div>
-                )}
-                {contactError && (
-                  <div className="text-red-400 text-center mb-4">{contactError}</div>
-                )}
-              </div>
-            </main>
+            <AboutPage moodyBeatsFontSize={moodyBeatsFontSize} setCurrentPage={setCurrentPage} />
+          ) : currentPage === 'contact' ? (
+            <ContactPage
+              contactForm={contactForm}
+              contactSubmitting={contactSubmitting}
+              contactSubmitted={contactSubmitted}
+              contactSuccess={contactSuccess}
+              contactError={contactError}
+              handleContactInputChange={handleContactInputChange}
+              handleContactSubmit={handleContactSubmit}
+            />
           ) : currentPage === 'library' ? (
             <main>
               {/* Mobile Library Page (only for mobile, md:hidden) */}
